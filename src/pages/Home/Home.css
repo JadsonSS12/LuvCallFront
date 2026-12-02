@@ -1,63 +1,285 @@
-/* Home.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap');
 
-.Home {
-    /* Remove a altura fixa de 1080px se estiver a causar sobras verticais indesejadas, 
-       e use min-height para garantir que cobre pelo menos a tela toda */
-    min-height: 100vh;
-    width: 100%;
-    
-    /* Configurações essenciais para a imagem de fundo */
-    background-image: url('../../assets/HomePage.jpg');
-    background-size: cover;          /* Cobre todo o espaço proporcionalmente */
-    background-position: center;     /* Centraliza a imagem */
-    background-repeat: no-repeat;    /* Evita repetição em mosaico */
-    
-    /* Organização do conteúdo interno */
-    display: flex;
+:root {
+  --bg-black: #130d1b;
+  --bg-deep-purple: #160c24;
+  --purple-neon: #a855f7;
+  --purple-soft: #c084fc;
+  --text-white: #f8fafc;
+  --text-muted: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.luvcall-home {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Corações de Vidro nos Cantos --- */
+.corner-heart {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.55));
+  z-index: 1;
+}
+
+.corner-heart-top-left {
+  top: -75px;
+  left: -75px;
+  width: 260px;
+  height: auto;
+  opacity: 0.85;
+  animation: floatCornerTopLeft 7s ease-in-out infinite;
+}
+
+.corner-heart-bottom-right {
+  bottom: -95px;
+  right: -65px;
+  width: 290px;
+  height: auto;
+  opacity: 0.9;
+  z-index: 2;
+  animation: floatCornerBottomRight 8s ease-in-out infinite;
+}
+
+/*.bg-heart-silhouette {
+  position: absolute;
+  right: -5%;
+  bottom: -15%;
+  width: 68vw;
+  height: 68vw;
+  max-width: 920px;
+  max-height: 920px;
+  background: radial-gradient(circle at 40% 40%, #24133b 0%, #12091f 65%, transparent 100%);
+  border-radius: 50%;
+  opacity: 0.75;
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 0;
+}*/
+
+/* --- Cabeçalho e Logotipo (Trava para 1920x1080) --- */
+.luvcall-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5rem;
+  width: 100%;
+}
+
+.luvcall-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.luvcall-logo-img {
+  width: 170px;       /* Trava a largura da imagem 1920x1080 */
+  max-width: 170px;
+  height: auto;       /* Mantém a proporção 16:9 sem esticar */
+  display: block;
+  object-fit: contain;
+  /* Realça a borda prata/roxa da palavra "Call" no fundo escuro */
+  filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.55));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.luvcall-logo-img:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.85));
+}
+
+.luvcall-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--purple-soft);
+  text-shadow: 0 0 12px rgba(192, 132, 252, 0.6);
+}
+
+/* --- Hero Section --- */
+.luvcall-hero {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  padding: 0 5rem 2rem;
+  gap: 2rem;
+}
+
+.hero-content {
+  max-width: 540px;
+}
+
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: var(--text-white);
+  margin-bottom: 1.2rem;
+}
+
+.subtitle-highlight {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: #b794f4;
+  font-size: 1.15rem;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 5vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -1px;
+  color: #ede9fe;
+  margin-bottom: 2.4rem;
+}
+
+.title-dot {
+  color: var(--purple-neon);
+}
+
+.cta-button {
+  padding: 0.95rem 2.4rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(216, 180, 254, 0.75);
+  background: linear-gradient(135deg, rgba(126, 34, 206, 0.55) 0%, rgba(59, 7, 100, 0.85) 100%);
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.55), inset 0 0 12px rgba(216, 180, 254, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.75) 0%, rgba(88, 28, 135, 0.95) 100%);
+  box-shadow: 0 0 34px rgba(192, 132, 252, 0.8), inset 0 0 16px rgba(243, 232, 255, 0.5);
+}
+
+/* --- Área Visual / Imagens 3D --- */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.couple-glass-art {
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  /*filter: drop-shadow(0 15px 35px rgba(168, 85, 247, 0.35));*/
+  z-index: 3;
+}
+
+.floating-glass-heart {
+  position: absolute;
+  top: 8%;
+  left: 6%;
+  width: 115px;
+  height: auto;
+  opacity: 0.85;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.6));
+  animation: floatHeart 6s ease-in-out infinite;
+  z-index: 4;
+  pointer-events: none;
+}
+
+@keyframes floatHeart {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+@keyframes floatCornerTopLeft {
+  0%, 100% {
+    transform: translateY(0px) rotate(18deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(24deg);
+  }
+}
+
+@keyframes floatCornerBottomRight {
+  0%, 100% {
+    transform: translateY(0px) rotate(-22deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-16deg);
+  }
+}
+
+/* --- Responsividade --- */
+@media (max-width: 960px) {
+  .luvcall-header {
+    padding: 1.5rem 2rem;
     flex-direction: column;
+    gap: 1rem;
+  }
+
+  .luvcall-nav ul {
+    gap: 1.2rem;
+    flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-}
+  }
 
-.home-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-    max-width: 1200px; /* Limita a largura interna para os textos não ficarem esticados demais */
-}
-
-.hero {
-    margin-bottom: 3rem;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-}
-
-.hero p {
-    font-size: 1.25rem;
-    margin-bottom: 1.5rem;
-}
-
-.hero-button {
-    padding: 0.8rem 1.5rem;
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-.features-container {
-    display: flex;
-    gap: 2rem;
-    margin-top: 2rem;
-}
-
-.feature-card {
-    background: #ffffff;
+  .luvcall-hero {
+    grid-template-columns: 1fr;
     padding: 2rem;
-    border-radius: 8px;
-    width: 300px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  .hero-content {
+    margin: 0 auto;
+  }
+
+  .floating-glass-heart {
+    width: 80px;
+    left: 10%;
+  }
 }

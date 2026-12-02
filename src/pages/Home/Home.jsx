@@ -1,62 +1,100 @@
-import  Nav  from "../../components/Nav/Nav"
-import Footer from "../../components/Footer/Footer"
-import './Home.css'
-function Home(){
-    return(
-        <div className="Home">
+import React, { useState } from 'react';
+import './Home.css';
+import logoImg from '../../assets/LuvCallLogo.png';
+import coupleImg from '../../assets/copy2.png';
+import glassHeartImg from '../../assets/glassHeart.png';
 
-            <main className="home-content">
+const Home = ({ onStartCall }) => {
+  const [activeNav, setActiveNav] = useState('Home');
 
-                <section className="hero">
-                    <h1>Bem-vindo ao Luvcall!</h1>
+  const navItems = ['Home', 'Matches', 'Dating History', 'Connect', 'U&Me'];
 
-                    <p>
-                        Uma plataforma desenvolvida para
-                        facilitar sua experiência.
-                    </p>
+  return (
+    <div className="luvcall-home">
+      {/* Corações de Vidro Decorativos nos Cantos */}
+      <img
+        src={glassHeartImg}
+        alt=""
+        aria-hidden="true"
+        className="corner-heart corner-heart-top-left"
+      />
+      <div className="bg-heart-silhouette" aria-hidden="true" />
+      <img
+        src={glassHeartImg}
+        alt=""
+        aria-hidden="true"
+        className="corner-heart corner-heart-bottom-right"
+      />
 
-                    <button className="hero-button">
-                        Começar agora
-                    </button>
-                </section>
+      {/* Cabeçalho / Navegação */}
+      <header className="luvcall-header">
+        <a href="#home" className="luvcall-logo-link" aria-label="LuvCall Home">
+          <img
+            src={logoImg}
+            alt="LuvCall Logo"
+            className="luvcall-logo-img"
+          />
+        </a>
 
-                <section className="features">
-                    <h2>Nossos serviços</h2>
+        <nav className="luvcall-nav" aria-label="Navegação Principal">
+          <ul>
+            {navItems.map((item) => (
+              <li key={item}>
+                <button
+                  type="button"
+                  className={`nav-link ${activeNav === item ? 'active' : ''}`}
+                  onClick={() => setActiveNav(item)}
+                >
+                  {item}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
 
-                    <div className="features-container">
+      {/* Conteúdo Principal (Hero Section) */}
+      <main className="luvcall-hero">
+        {/* Coluna Esquerda: Textos e CTA */}
+        <section className="hero-content">
+          <p className="hero-subtitle">
+            YOUR JOURNEY TO <br />
+            <span className="subtitle-highlight">REAL CONNECTION.</span>
+          </p>
 
-                        <div className="feature-card">
-                            <h3>Facilidade</h3>
-                            <p>
-                                Utilize nossa plataforma
-                                de maneira simples e intuitiva.
-                            </p>
-                        </div>
+          <h1 className="hero-title">
+            LOVE IS <br />
+            CALLING<span className="title-dot">.</span>
+          </h1>
 
-                        <div className="feature-card">
-                            <h3>Segurança</h3>
-                            <p>
-                                Seus dados protegidos
-                                com segurança.
-                            </p>
-                        </div>
+          <button
+            type="button"
+            className="cta-button"
+            onClick={onStartCall}
+          >
+            TAKE THE CALL.
+          </button>
+        </section>
 
-                        <div className="feature-card">
-                            <h3>Agilidade</h3>
-                            <p>
-                                Execute suas tarefas
-                                de forma rápida.
-                            </p>
-                        </div>
+        {/* Coluna Direita: Arte 3D em Vidro */}
+        <section className="hero-visual">
+          {/* Coração de vidro flutuante secundário */}
+          <img
+            src={glassHeartImg}
+            alt="Coração de vidro translúcido"
+            className="floating-glass-heart"
+          />
 
-                    </div>
-                </section>
-
-            </main>
-
-
-        </div>
-    )
-}
+          {/* Escultura principal do casal de vidro */}
+          <img
+            src={coupleImg}
+            alt="Casal de vidro se abraçando com corações iluminados"
+            className="couple-glass-art"
+          />
+        </section>
+      </main>
+    </div>
+  );
+};
 
 export default Home;
