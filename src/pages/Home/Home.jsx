@@ -58,8 +58,8 @@ const Home = ({ onStartCall }) => {
         {/* Coluna Esquerda: Textos e CTA */}
         <section className="hero-content">
           <p className="hero-subtitle">
-            YOUR JOURNEY TO <br />
-            <span className="subtitle-highlight">REAL CONNECTION.</span>
+            GET CONNECTED WITH <br />
+            <span className="subtitle-highlight">YOUR REAL LOVE.</span>
           </p>
 
           <h1 className="hero-title">
