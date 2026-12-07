@@ -1,166 +1,464 @@
-/* Login.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap');
 
-.main-login {
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.lovecall-container {
+  position: relative;
+  height: 80vh;
+  min-height: 620px;
+  width: 100%;
+  background-color: #07030e;
+  background-image: radial-gradient(circle at 25% 50%, #1c0836 0%, #090312 55%, #040108 100%);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Brilhos ambientais de fundo */
+.bg-ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top-left-glow {
+  width: 280px;
+  height: 280px;
+  background: rgba(147, 51, 234, 0.22);
+  top: -60px;
+  left: -50px;
+}
+
+.center-glow {
+  width: 380px;
+  height: 380px;
+  background: rgba(139, 92, 246, 0.18);
+  top: 20%;
+  left: 15%;
+}
+
+.right-glow {
+  width: 420px;
+  height: 420px;
+  background: rgba(126, 34, 206, 0.25);
+  top: 12%;
+  right: 6%;
+}
+
+/* Reflexo no chão abaixo da escultura */
+.floor-reflection {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  height: 110px;
+  background: radial-gradient(ellipse at 25% 100%, rgba(168, 85, 247, 0.32) 0%, rgba(88, 28, 135, 0.08) 50%, transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Corações de vidro */
+.floating-heart {
+  position: absolute;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.4));
+  animation: floatHeart 6s ease-in-out infinite;
+}
+
+.heart-top-left {
+  width: 100px;
+  top: -28px;
+  left: -20px;
+  transform: rotate(25deg);
+  filter: blur(2px);
+}
+
+.heart-mid-left {
+  width: 72px;
+  top: 22%;
+  left: 3.5%;
+  transform: rotate(-12deg);
+}
+
+.heart-bottom-center {
+  width: 64px;
+  bottom: 14%;
+  left: 37%;
+  transform: rotate(15deg);
+  animation-delay: 1.5s;
+}
+
+.heart-mid-right {
+  width: 46px;
+  top: 54%;
+  right: 1.2%;
+  transform: rotate(18deg);
+  animation-delay: 2.5s;
+}
+
+.heart-bottom-right {
+  width: 145px;
+  bottom: -35px;
+  right: -20px;
+  transform: rotate(-18deg);
+  animation-delay: 1s;
+}
+
+@keyframes floatHeart {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Tratamento da Logo */
+.brand-logo-top,
+.brand-logo-card {
+  mix-blend-mode: screen;
+  filter: contrast(1.25) brightness(1.35) drop-shadow(0 0 8px rgba(168, 85, 247, 0.5));
+  object-fit: contain;
+}
+
+.top-header {
+  position: relative;
+  z-index: 10;
+  padding: 18px 48px 6px;
+}
+
+.brand-logo-top {
+  height: 36px;
+}
+
+/* Layout Principal */
+.main-content {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 6px 48px 20px;
+  gap: 32px;
+}
+
+/* Seção Esquerda */
+.hero-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+}
+
+.sculpture-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.couple-sculpture {
+  width: 340px;
+  max-height: 68vh;
+  width: auto;
+  filter: drop-shadow(0 12px 28px rgba(168, 85, 247, 0.45));
+}
+
+.hero-text {
+  max-width: 300px;
+}
+
+.hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.45rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.neon-dot {
+  color: #a855f7;
+  text-shadow: 0 0 14px #a855f7;
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #e2d9f3;
+  font-weight: 400;
+}
+
+.highlight-purple {
+  color: #a855f7;
+  font-weight: 600;
+}
+
+/* Seção Direita: Card de Login */
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 290px;
+  padding: 26px 30px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(34, 14, 58, 0.72) 0%, rgba(16, 7, 29, 0.85) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  box-shadow:
+    0 0 35px rgba(139, 92, 246, 0.25),
+    inset 0 0 20px rgba(168, 85, 247, 0.12);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.brand-logo-card {
+  height: 40px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.card-subtitle {
+  font-size: 0.82rem;
+  color: #c4b5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.purple-heart-icon {
+  font-size: 0.85rem;
+  filter: drop-shadow(0 0 6px #a855f7);
+}
+
+/* Formulário e Inputs */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: #a78bfa;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.input-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px;
+  border-radius: 11px;
+  background: rgba(13, 6, 24, 0.75);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+
+.input-group input::placeholder {
+  color: #7c6f96;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.3);
+  background: rgba(20, 9, 36, 0.9);
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.toggle-password-btn:hover {
+  color: #e9d5ff;
+}
+
+/* Botão Entrar */
+.submit-btn {
+  margin-top: 4px;
+  height: 44px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #9333ea 0%, #6b21a8 100%);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(147, 51, 234, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.submit-btn:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.65);
+  transform: translateY(-1px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Divisor */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 16px 0 12px;
+  color: #9ca3af;
+  font-size: 0.76rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+.divider span {
+  padding: 0 12px;
+}
+
+/* Botões Sociais */
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(18, 8, 32, 0.85);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+  border-color: #a855f7;
+  background: rgba(45, 20, 78, 0.85);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Rodapé do Card */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.76rem;
+}
+
+.footer-link {
+  color: #a855f7;
+  text-decoration: none;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.footer-link:hover {
+  color: #d8b4fe;
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+}
+
+.footer-separator {
+  color: rgba(139, 92, 246, 0.35);
+}
+
+/* Responsividade para telas menores ou tablets */
+@media (max-width: 1100px) {
+  .lovecall-container {
+    height: auto;
     min-height: 100vh;
-    width: 100%;
-    
-    /* Configurações essenciais para a imagem de fundo */
-    background-image: url('../../assets/HomePage.jpg');
-    background-size: cover;          /* Cobre todo o espaço proporcionalmente */
-    background-position: center;     /* Centraliza a imagem */
-    background-repeat: no-repeat; 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Poppins', 'Inter', sans-serif;
-    background-image: url('../../assets/login2.jpg');
-}
+    overflow-y: auto;
+  }
 
-/* Coluna da Esquerda */
-.left-login {
-    width: 50vw;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  .main-content {
     flex-direction: column;
-}
+    padding: 16px 24px 40px;
+  }
 
-.left-login > h1 {
-    font-size: 2.8vw;
-    color: #77ffc0;
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
-}
-
-.left-login-image {
-    width: 32vw;
-    max-width: 450px;
-}
-
-/* Coluna da Direita */
-.right-login {
-    width: 50vw;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.card-login {
-    width: 60%;
-    max-width: 420px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  .hero-section {
     flex-direction: column;
-    padding: 35px 40px;
-    background-color: #2f2841;
-    border-radius: 20px;
-    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.35);
+    text-align: center;
+  }
+
+  .couple-sculpture {
+    max-height: 260px;
+  }
 }
 
-.card-login > h1 {
-    color: #00ff88;
-    font-weight: 800;
-    margin: 0 0 20px 0;
-    letter-spacing: 2px;
-}
+@media (max-width: 520px) {
+  .top-header {
+    padding: 16px 20px 6px;
+  }
 
-/* Campos de Input */
-.textfield {
+  .login-card {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    margin: 10px 0px;
-}
+    padding: 24px 20px;
+  }
 
-.textfield > label {
-    color: #f0ffffde;
-    margin-bottom: 8px;
-    font-size: 0.95rem;
-}
-
-.textfield > input {
-    width: 100%;
-    border: none;
-    border-radius: 10px;
-    padding: 15px;
-    background-color: #514869;
-    color: #f0ffffde;
-    font-size: 12pt;
-    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.25);
-    outline: none;
-    box-sizing: border-box;
-    transition: box-shadow 0.2s;
-}
-
-.textfield > input::placeholder {
-    color: #f0ffff94;
-}
-
-.textfield > input:focus {
-    box-shadow: 0 0 0 2px #00ff88;
-}
-
-/* Botão de Entrar com brilho néon */
-.btn-login {
-    width: 100%;
-    padding: 16px 0px;
-    margin-top: 25px;
-    border: none;
-    border-radius: 8px;
-    outline: none;
-    text-transform: uppercase;
-    font-weight: 800;
-    letter-spacing: 3px;
-    color: #2b134b;
-    background-color: #00ff88;
-    cursor: pointer;
-    box-shadow: 0px 10px 40px -12px #00ff8052;
-    transition: transform 0.2s, background-color 0.2s;
-}
-
-.btn-login:hover {
-    background-color: #00e67a;
-    transform: translateY(-2px);
-}
-
-/* Responsividade para ecrãs menores / telemóveis */
-@media only screen and (max-width: 950px) {
-    .card-login {
-        width: 85%;
-    }
-}
-
-@media only screen and (max-width: 600px) {
-    .main-login {
-        flex-direction: column;
-        padding: 2rem 0;
-    }
-
-    .left-login > h1 {
-        display: none;
-    }
-
-    .left-login {
-        width: 100%;
-        height: auto;
-    }
-
-    .right-login {
-        width: 100%;
-        height: auto;
-    }
-
-    .left-login-image {
-        width: 50vw;
-        margin-bottom: 1.5rem;
-    }
-
-    .card-login {
-        width: 90%;
-    }
+  .hero-title {
+    font-size: 2rem;
+  }
 }

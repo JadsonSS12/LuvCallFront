@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './Home.css';
 import logoImg from '../../assets/LuvCallLogo.png';
-import coupleImg from '../../assets/copy2.png';
+import coupleImg from '../../assets/copy3.png';
 import glassHeartImg from '../../assets/glassHeart.png';
 
 const Home = ({ onStartCall }) => {
