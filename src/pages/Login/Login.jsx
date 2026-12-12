@@ -42,7 +42,7 @@ export default function Login() {
 
       // 3. Redirecionar o usuário para a página principal (dashboard/chat)
       // Altere '/home' para a rota real da sua aplicação após o login
-      navigate('/home'); 
+      navigate('/homepage'); 
 
     } catch (error) {
       // Tratamento de erro (senha incorreta, servidor offline, etc)
